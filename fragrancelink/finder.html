@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Finder | FragranceLink - Mumbai Locations</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Animate on Scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Premium Color Palette */
+        :root {
+            --midnight: #0C1B33;
+            --deep-plum: #2D1B69;
+            --dusty-rose: #B76E79;
+            --warm-sand: #D7C9AA;
+            --ivory: #F8F5F0;
+            --slate: #6C757D;
+            --charcoal: #2A2A2A;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--ivory);
+            color: var(--charcoal);
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--deep-plum) 100%) !important;
+            padding: 1.2rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(183, 110, 121, 0.1);
+        }
+        
+        .navbar-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--ivory) !important;
+        }
+        
+        .navbar-brand span {
+            color: var(--dusty-rose);
+        }
+        
+        .nav-link {
+            color: var(--ivory) !important;
+            font-weight: 500;
+            margin: 0 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--dusty-rose) !important;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, var(--dusty-rose) 0%, var(--deep-plum) 100%);
+            color: var(--ivory) !important;
+            padding: 10px 28px !important;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-left: 1.5rem;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(183, 110, 121, 0.4);
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--dusty-rose);
+            color: var(--ivory);
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Finder Header */
+        .finder-header {
+            background: linear-gradient(rgba(12, 27, 51, 0.9), rgba(45, 27, 105, 0.9)), 
+                        url('https://images.unsplash.com/photo-1619468129361-605ebea04b44?auto=format&fit=crop&w=1920&h=800&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--ivory);
+            padding: 180px 0 100px;
+            margin-top: 76px;
+        }
+        
+        .finder-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Search Box */
+        .search-box {
+            background: white;
+            border: 3px solid var(--dusty-rose);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: -50px;
+            position: relative;
+            z-index: 100;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+        
+        /* Mumbai Areas */
+        .areas-section {
+            padding: 100px 0;
+        }
+        
+        .area-card {
+            background: white;
+            border: 2px solid rgba(183, 110, 121, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s;
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+        
+        .area-card:hover {
+            border-color: var(--dusty-rose);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .area-icon {
+            font-size: 2.5rem;
+            color: var(--dusty-rose);
+            margin-bottom: 20px;
+        }
+        
+        /* Stores Section */
+        .stores-section {
+            padding: 80px 0;
+            background: var(--ivory);
+        }
+        
+        .store-card {
+            background: white;
+            border: 2px solid rgba(183, 110, 121, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            transition: all 0.4s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .store-card:hover {
+            border-color: var(--dusty-rose);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .store-type {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .store-type.store {
+            background: var(--midnight);
+            color: var(--ivory);
+        }
+        
+        .store-type.refill {
+            background: linear-gradient(135deg, var(--dusty-rose) 0%, var(--deep-plum) 100%);
+            color: var(--ivory);
+        }
+        
+        .rating {
+            color: #ffc107;
+            margin-right: 5px;
+        }
+        
+        .store-tag {
+            display: inline-block;
+            background: rgba(183, 110, 121, 0.1);
+            color: var(--deep-plum);
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            border: 1px solid rgba(183, 110, 121, 0.2);
+        }
+        
+        .btn-store {
+            background: linear-gradient(135deg, var(--dusty-rose) 0%, var(--deep-plum) 100%);
+            color: var(--ivory);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-store:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(183, 110, 121, 0.3);
+            color: var(--ivory);
+        }
+        
+        /* Form Controls */
+        .form-select, .form-control {
+            border: 2px solid rgba(183, 110, 121, 0.3);
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .form-select:focus, .form-control:focus {
+            border-color: var(--dusty-rose);
+            box-shadow: 0 0 0 0.25rem rgba(183, 110, 121, 0.25);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--deep-plum) 100%);
+            color: var(--ivory);
+            padding: 70px 0 30px;
+        }
+        
+        .footer h5 {
+            color: var(--dusty-rose);
+            margin-bottom: 1.8rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--dusty-rose);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Fragrance<span>Link</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="decants.php">5ml Decants</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="finder.html">Store Finder</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="refill-guide.html">Refill Guide</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="brands.html">Brands</a>
+                    </li>
+                    <li class="nav-item position-relative">
+                        <a class="nav-link" href="checkout.php">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-badge" id="cartCount">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-btn" href="register.php">
+                            <i class="fas fa-user me-2"></i>My Account
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Finder Header -->
+    <section class="finder-header">
+        <div class="container">
+            <h1 class="finder-title" data-aos="fade-up">Find Stores & Refill Stations in Mumbai</h1>
+            <p class="lead mb-0" data-aos="fade-up" data-aos-delay="100">Locate perfume stores and refill centers across Mumbai</p>
+        </div>
+    </section>
+
+    <!-- Search Box -->
+    <section class="py-5">
+        <div class="container">
+            <div class="search-box" data-aos="fade-up">
+                <h3 class="mb-4" style="color: var(--midnight);">Search Mumbai Locations</h3>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Select Area</label>
+                            <select class="form-select form-select-lg" id="areaSelect">
+                                <option value="all">All Mumbai Areas</option>
+                                <option value="navi-mumbai">Navi Mumbai</option>
+                                <option value="panvel">Panvel</option>
+                                <option value="kamothe">Kamothe</option>
+                                <option value="kharghar">Kharghar</option>
+                                <option value="vashi">Vashi</option>
+                                <option value="seawoods">Seawoods</option>
+                                <option value="belapur">CBD Belapur</option>
+                                <option value="airoli">Airoli</option>
+                                <option value="thane">Thane</option>
+                                <option value="andheri">Andheri</option>
+                                <option value="bandra">Bandra</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Location Type</label>
+                            <select class="form-select form-select-lg" id="typeSelect">
+                                <option value="all">All Types</option>
+                                <option value="store">Perfume Stores</option>
+                                <option value="refill">Refill Stations</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Pincode (Optional)</label>
+                            <input type="text" class="form-control form-control-lg" 
+                                   id="pincode" placeholder="e.g., 410206" maxlength="6">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="openNow">
+                            <label class="form-check-label fw-bold" for="openNow">
+                                <i class="fas fa-clock me-2"></i>Open Now
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="verifiedOnly">
+                            <label class="form-check-label fw-bold" for="verifiedOnly">
+                                <i class="fas fa-check-circle me-2" style="color: var(--dusty-rose);"></i>Verified Only
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <button class="btn btn-store btn-lg px-5" onclick="searchLocations()">
+                        <i class="fas fa-search me-2"></i>Search Locations
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mumbai Areas Section -->
+    <section class="areas-section">
+        <div class="container">
+            <h3 class="text-center mb-5" style="color: var(--midnight);" data-aos="fade-up">Browse by Mumbai Area</h3>
+            <div class="row g-4">
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="area-card" onclick="filterByArea('navi-mumbai')">
+                        <div class="area-icon">
+                            <i class="fas fa-city"></i>
+                        </div>
+                        <h5>Navi Mumbai</h5>
+                        <p class="small mb-0">12 stores available</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="area-card" onclick="filterByArea('panvel')">
+                        <div class="area-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h5>Panvel</h5>
+                        <p class="small mb-0">8 stores available</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="area-card" onclick="filterByArea('kamothe')">
+                        <div class="area-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h5>Kamothe</h5>
+                        <p class="small mb-0">6 stores available</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="area-card" onclick="filterByArea('kharghar')">
+                        <div class="area-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h5>Kharghar</h5>
+                        <p class="small mb-0">10 stores available</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stores Section -->
+    <section class="stores-section">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 style="color: var(--midnight);">Found <span id="resultCount">15</span> Locations</h3>
+                <div>
+                    <button class="btn btn-outline-dark me-2" onclick="sortBy('rating')" style="border-color: var(--dusty-rose); color: var(--midnight);">
+                        <i class="fas fa-star me-2"></i>Top Rated
+                    </button>
+                    <button class="btn btn-outline-dark" onclick="sortBy('distance')" style="border-color: var(--dusty-rose); color: var(--midnight);">
+                        <i class="fas fa-map-marker-alt me-2"></i>Nearest
+                    </button>
+                </div>
+            </div>
+            
+            <div id="storesContainer">
+                <!-- Stores loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5>FragranceLink</h5>
+                    <p class="text-light opacity-75">
+                        Find perfume stores and refill stations across Mumbai. Try 5ml decants before buying.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="decants.php">5ml Decants</a></li>
+                        <li><a href="finder.html">Store Finder</a></li>
+                        <li><a href="refill-guide.html">Refill Guide</a></li>
+                        <li><a href="brands.html">Brands</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-6 mb-4">
+                    <h5>Mumbai Areas</h5>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="finder.html?area=navi-mumbai">Navi Mumbai</a></li>
+                        <li><a href="finder.html?area=panvel">Panvel</a></li>
+                        <li><a href="finder.html?area=kamothe">Kamothe</a></li>
+                        <li><a href="finder.html?area=vashi">Vashi</a></li>
+                        <li><a href="finder.html?area=thane">Thane</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Contact</h5>
+                    <ul class="footer-links list-unstyled">
+                        <li><i class="fas fa-envelope me-2"></i> info@fragrancelink.com</li>
+                        <li><i class="fas fa-phone me-2"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-light opacity-25">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2026 FragranceLink. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light opacity-75 me-3">Privacy Policy</a>
+                    <a href="#" class="text-light opacity-75">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Animate on Scroll -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Mumbai Stores Data
+        const mumbaiStores = [
+            {
+                id: 1,
+                name: 'Arabian Scents Gallery',
+                type: 'store',
+                area: 'panvel',
+                address: 'Shop No. 12, Panvel Plaza, Panvel',
+                distance: '1.2 km',
+                rating: 4.8,
+                phone: '+91 98765 43210',
+                brands: ['Lattafa', 'Rasasi', 'Ajmal'],
+                openNow: true,
+                verified: true,
+                tags: ['Arabian', 'Verified', 'Oud Specialists']
+            },
+            {
+                id: 2,
+                name: 'Eco Refill Center',
+                type: 'refill',
+                area: 'kamothe',
+                address: 'Sector 15, Kamothe, Navi Mumbai',
+                distance: '2.5 km',
+                rating: 4.5,
+                phone: '+91 98765 43211',
+                brands: ['All Brands'],
+                openNow: true,
+                verified: true,
+                tags: ['Refill', 'Affordable', 'Eco-Friendly']
+            },
+            {
+                id: 3,
+                name: 'Premium Oud House',
+                type: 'store',
+                area: 'navi-mumbai',
+                address: 'Vashi Sector 17, Navi Mumbai',
+                distance: '3.1 km',
+                rating: 4.9,
+                phone: '+91 98765 43212',
+                brands: ['Lattafa', 'Al Haramain', 'Swiss Arabian'],
+                openNow: true,
+                verified: true,
+                tags: ['Oud', 'Verified', 'Luxury']
+            },
+            {
+                id: 4,
+                name: 'Green Refill Station',
+                type: 'refill',
+                area: 'kharghar',
+                address: 'Sector 12, Kharghar, Navi Mumbai',
+                distance: '4.3 km',
+                rating: 4.3,
+                phone: '+91 98765 43213',
+                brands: ['All Brands'],
+                openNow: true,
+                verified: false,
+                tags: ['Refill', 'Budget', 'All Brands']
+            }
+        ];
+
+        // Load stores
+        function loadStores(filteredStores = mumbaiStores) {
+            const container = document.getElementById('storesContainer');
+            container.innerHTML = '';
+            
+            document.getElementById('resultCount').textContent = filteredStores.length;
+            
+            filteredStores.forEach(store => {
+                const typeClass = store.type === 'store' ? 'store' : 'refill';
+                const typeText = store.type === 'store' ? 'Store' : 'Refill Station';
+                const verifiedBadge = store.verified 
+                    ? '<span class="badge" style="background: var(--dusty-rose); color: white; margin-left: 10px;">Verified</span>' 
+                    : '';
+                const openStatus = store.openNow 
+                    ? '<span class="badge" style="background: #28a745; color: white; margin-left: 10px;">Open Now</span>' 
+                    : '<span class="badge" style="background: #dc3545; color: white; margin-left: 10px;">Closed</span>';
+                
+                const tagsHtml = store.tags.map(tag => 
+                    `<span class="store-tag">${tag}</span>`
+                ).join('');
+                
+                const card = `
+                <div class="store-card" data-aos="fade-up">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <span class="store-type ${typeClass}">${typeText}</span>
+                            ${verifiedBadge}
+                            ${openStatus}
+                            <h5 class="mt-3 mb-2" style="color: var(--midnight);">${store.name}</h5>
+                            <div class="mb-3">
+                                <span class="rating">
+                                    ${'★'.repeat(Math.floor(store.rating))}${'☆'.repeat(5 - Math.floor(store.rating))}
+                                </span>
+                                <span class="text-muted">${store.rating}</span>
+                                <span class="text-muted ms-3">
+                                    <i class="fas fa-map-marker-alt me-1"></i>${store.distance}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <h6 style="color: var(--deep-plum);">${store.area.toUpperCase()}</h6>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <p class="mb-2">
+                            <i class="fas fa-map-marker-alt me-2" style="color: var(--dusty-rose);"></i>
+                            ${store.address}
+                        </p>
+                        <p class="mb-3">
+                            <i class="fas fa-phone me-2" style="color: var(--dusty-rose);"></i>
+                            ${store.phone}
+                        </p>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <small class="text-muted d-block mb-2">Available Brands:</small>
+                        <div>
+                            ${store.brands.map(brand => 
+                                `<span class="store-tag">${brand}</span>`
+                            ).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        ${tagsHtml}
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <a href="#" class="text-decoration-none me-3" onclick="getDirections('${store.address}')" style="color: var(--deep-plum);">
+                                <i class="fas fa-directions me-1"></i>Directions
+                            </a>
+                            <a href="#" class="text-decoration-none" onclick="saveLocation(${store.id})" style="color: var(--deep-plum);">
+                                <i class="far fa-heart me-1"></i>Save
+                            </a>
+                        </div>
+                        <button class="btn btn-store" onclick="viewStoreDetails(${store.id})">
+                            View Details
+                        </button>
+                    </div>
+                </div>`;
+                
+                container.innerHTML += card;
+            });
+        }
+
+        // Search locations
+        function searchLocations() {
+            const area = document.getElementById('areaSelect').value;
+            const type = document.getElementById('typeSelect').value;
+            const openNow = document.getElementById('openNow').checked;
+            const verifiedOnly = document.getElementById('verifiedOnly').checked;
+            
+            let filtered = mumbaiStores;
+            
+            if (area !== 'all') {
+                filtered = filtered.filter(store => store.area === area);
+            }
+            
+            if (type !== 'all') {
+                filtered = filtered.filter(store => store.type === type);
+            }
+            
+            if (openNow) {
+                filtered = filtered.filter(store => store.openNow);
+            }
+            
+            if (verifiedOnly) {
+                filtered = filtered.filter(store => store.verified);
+            }
+            
+            loadStores(filtered);
+        }
+
+        // Filter by area
+        function filterByArea(area) {
+            document.getElementById('areaSelect').value = area;
+            searchLocations();
+        }
+
+        // Sort by criteria
+        function sortBy(criteria) {
+            let filtered = mumbaiStores;
+            
+            if (criteria === 'rating') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            } else if (criteria === 'distance') {
+                filtered.sort((a, b) => parseFloat(a.distance) - parseFloat(b.distance));
+            }
+            
+            loadStores(filtered);
+        }
+
+        // Store functions
+        function getDirections(address) {
+            alert(`Getting directions to:\n\n${address}\n\nIn a real app, this would open Google Maps.`);
+        }
+
+        function saveLocation(id) {
+            const store = mumbaiStores.find(s => s.id === id);
+            alert(`Saved "${store.name}" to your favorites!`);
+        }
+
+        function viewStoreDetails(id) {
+            const store = mumbaiStores.find(s => s.id === id);
+            alert(`Store Details:\n\nName: ${store.name}\nType: ${store.type}\nArea: ${store.area}\nAddress: ${store.address}\nDistance: ${store.distance}\nRating: ${store.rating}/5\nPhone: ${store.phone}\n\nBrands: ${store.brands.join(', ')}\n\nTags: ${store.tags.join(', ')}`);
+        }
+
+        // Cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStores();
+            updateCartCount();
+            
+            // Check URL parameters for area filter
+            const urlParams = new URLSearchParams(window.location.search);
+            const area = urlParams.get('area');
+            if (area) {
+                document.getElementById('areaSelect').value = area;
+                searchLocations();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FragranceLink | Premium Perfume Store Finder - Mumbai</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Animate on Scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Premium Color Palette */
+        :root {
+            --midnight: #0C1B33;      /* Deep Navy Blue */
+            --deep-plum: #2D1B69;     /* Rich Purple/Plum */
+            --dusty-rose: #B76E79;    /* Soft Rose Gold */
+            --warm-sand: #D7C9AA;     /* Warm Beige/Sand */
+            --ivory: #F8F5F0;         /* Creamy Ivory */
+            --slate: #6C757D;         /* Modern Slate Gray */
+            --charcoal: #2A2A2A;      /* Dark Charcoal */
+            --soft-blue: #A7D2E9;     /* Soft Sky Blue Accent */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--ivory);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Premium Navigation */
+        .navbar {
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--deep-plum) 100%) !important;
+            padding: 1.2rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(183, 110, 121, 0.1);
+        }
+        
+        .navbar.scrolled {
+            padding: 0.8rem 0;
+            background: rgba(12, 27, 51, 0.95) !important;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .navbar-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--ivory) !important;
+            letter-spacing: 1.5px;
+            position: relative;
+        }
+        
+        .navbar-brand span {
+            color: var(--dusty-rose);
+            position: relative;
+        }
+        
+        .navbar-brand:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--dusty-rose);
+        }
+        
+        .nav-link {
+            color: var(--ivory) !important;
+            font-weight: 500;
+            margin: 0 1rem;
+            position: relative;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-link:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--dusty-rose);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:before,
+        .nav-link.active:before {
+            width: 100%;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--dusty-rose) !important;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, var(--dusty-rose) 0%, var(--deep-plum) 100%);
+            color: var(--ivory) !important;
+            padding: 10px 28px !important;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-left: 1.5rem;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(183, 110, 121, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .nav-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--deep-plum) 0%, var(--dusty-rose) 100%);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+        
+        .nav-btn:hover:before {
+            left: 0;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(183, 110, 121, 0.4);
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--dusty-rose);
+            color: var(--ivory);
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(12, 27, 51, 0.85), rgba(45, 27, 105, 0.9)), 
+                        url('https://images.unsplash.com/photo-1477587458883-47145ed94245?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--ivory);
+            padding: 200px 0 120px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(183, 110, 121, 0.1) 0%, transparent 50%);
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-title span {
+            color: var(--dusty-rose);
+            position: relative;
+        }
+        
+        .hero-title span:after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(183, 110, 121, 0.2);
+            z-index: -1;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            opacity: 0.9;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+        
+        .btn-hero {
+            background: transparent;
+            color: var(--ivory);
+            border: 2px solid var(--dusty-rose);
+            padding: 15px 40px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.4s;
+            margin: 0 15px 15px 0;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--dusty-rose) 0%, var(--deep-plum) 100%);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+        
+        .btn-hero:hover:before {
+            left: 0;
+        }
+        
+        .btn-hero:hover {
+            color: var(--ivory);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(183, 110, 121, 0.3);
+        }
+        
+        .btn-hero-premium {
+            background: linear-gradient(135deg, var(--dusty-rose) 0%, var(--deep-plum) 100%);
+            color: var(--ivory);
+            border: none;
+        }
+        
+        .btn-hero-premium:before {
+            background: linear-gradient(135deg, var(--deep-plum) 0%, var(--dusty-rose) 100%);
+        }
+        
+        /* Section Styles */
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+            color: var(--midnight);
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--dusty-rose), var(--deep-plum));
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--slate);
+            max-width: 700px;
+            margin: 2.5rem auto 4rem;
+            font-weight: 300;
+        }
+        
+        /* How It Works Section */
+        .solution-section {
+            padding: 120px 0;
+            background: var(--ivory);
+            position: relative;
+        }
+        
+        .solution-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23b76e79' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .solution-card {
+            padding: 40px 30px;
+            border-radius: 20px;
+            background: white;
+            height: 100%;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(183, 110, 121, 0.2);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .solution-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(135deg, var(--dusty-rose) 0%, var(--deep-plum) 100%);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+        
+        .solution-card:hover:before {
+            height: 100%;
+        }
+        
+        .solution-card:hover {
+            border-color: transparent;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            color: var(--ivory);
+        }
+        
+        .solution-card:hover .solution-icon,
+        .solution-card:hover h5,
+        .solution-card:hover p {
+            color: var(--ivory);
+        }
+        
+        .solution-icon {
+            font-size: 3rem;
+            color: var(--dusty-rose);
+            margin-bottom: 1.8rem;
+            transition: all 0.4s ease;
+        }
+        
+        .solution-card h5 {
+            color: var(--midnight);
+            transition: all 0.4s ease;
+        }
+        
+        .solution-card p {
+            color: var(--slate);
+            transition: all 0.4s ease;
+        }
+        
+        /* Mumbai Focus Section */
+        .mumbai-section {
+            background: linear-gradient(rgba(12, 27, 51, 0.95), rgba(45, 27, 105, 0.95)), 
+                        url('https://images.unsplash.com/photo-1521931961826-fe48677230d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=800&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--ivory);
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .mumbai-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(183, 110, 121, 0.1) 0%, transparent 50%);
+        }
+        
+        .mumbai-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .text-rose {
+            color: var(--dusty-rose) !important;
+        }
+        
+        .location-badge {
+            display: inline-block;
+            background: rgba(183, 110, 121, 0.15);
+            color: var(--ivory);
+            padding: 10px 22px;
+            border-radius: 30px;
+            margin: 8px 5px;
+            border: 1px solid rgba(183, 110, 121, 0.3);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .location-badge:hover {
+            background: rgba(183, 110, 121, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .btn-premium {
+            background: linear-gradient(135deg, var(--dusty-rose) 0%, var(--deep-plum) 100%);
+            color: var(--ivory);
+            border: none;
+            padding: 18px 45px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 30px;
+            transition: all 0.4s;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 8px 25px rgba(183, 110, 121, 0.3);
+        }
+        
+        .btn-premium:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--deep-plum) 0%, var(--dusty-rose) 100%);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+        
+        .btn-premium:hover:before {
+            left: 0;
+        }
+        
+        .btn-premium:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(183, 110, 121, 0.4);
+        }
+        
+        /* Problem Section */
+        .problem-section {
+            padding: 120px 0;
+            background: var(--midnight);
+            color: var(--ivory);
+            position: relative;
+        }
+        
+        .problem-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' stroke='%23b76e79' stroke-width='0.5' fill='none' opacity='0.1'/%3E%3C/svg%3E");
+            background-size: 100px;
+        }
+        
+        .problem-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 50px 30px;
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+            border: 1px solid rgba(183, 110, 121, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .problem-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(183, 110, 121, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        .problem-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 5rem;
+            font-weight: 800;
+            color: rgba(183, 110, 121, 0.1);
+            line-height: 1;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        /* Brands Section */
+        .brands-section {
+            padding: 120px 0;
+            background: var(--ivory);
+            position: relative;
+        }
+        
+        .brand-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+            border: 2px solid transparent;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .brand-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--dusty-rose), var(--deep-plum));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        
+        .brand-card:hover:before {
+            transform: scaleX(1);
+        }
+        
+        .brand-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Benefits Section */
+        .benefits-section {
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--deep-plum) 100%);
+            color: var(--ivory);
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .benefits-section:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 60%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(183, 110, 121, 0.1) 0%, transparent 70%);
+        }
+        
+        .benefit-item {
+            padding: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .benefit-icon {
+            font-size: 3rem;
+            color: var(--dusty-rose);
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .benefit-item:hover .benefit-icon {
+            transform: scale(1.1);
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            padding: 100px 0;
+            background: var(--ivory);
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--dusty-rose);
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--deep-plum) 100%);
+            color: var(--ivory);
+            padding: 80px 0 30px;
+            position: relative;
+        }
+        
+        .footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--dusty-rose), var(--deep-plum));
+        }
+        
+        .footer h5 {
+            color: var(--dusty-rose);
+            margin-bottom: 1.8rem;
+            font-size: 1.3rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer h5:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--dusty-rose);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.9rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: var(--dusty-rose);
+            transform: translateX(5px);
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            color: var(--ivory);
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--dusty-rose);
+            color: var(--midnight);
+            transform: translateY(-3px);
+        }
+        
+        /* Badge Styles */
+        .badge.bg-rose {
+            background: linear-gradient(135deg, var(--dusty-rose) 0%, var(--deep-plum) 100%) !important;
+            color: var(--ivory) !important;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .mumbai-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .mumbai-title {
+                font-size: 2rem;
+            }
+            
+            .nav-btn {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+            
+            .btn-hero {
+                display: block;
+                margin: 10px auto;
+                width: 80%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-section {
+                padding: 150px 0 80px;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Premium Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Fragrance<span>Link</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="decants.php">5ml Decants</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="finder.html">Store Finder</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="refill-guide.html">Refill Guide</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="brands.html">Brands</a>
+                    </li>
+                    <li class="nav-item position-relative">
+                        <a class="nav-link" href="checkout.php">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-badge" id="cartCount">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-btn" href="register.php">
+                            <i class="fas fa-user me-2"></i>My Account
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Luxury Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center" data-aos="fade-up" data-aos-duration="1000">
+                    <h1 class="hero-title">Find Perfume Stores & Refill Stations in <span>Mumbai</span></h1>
+                    <p class="hero-subtitle">
+                        Your complete guide to perfume stores, refill stations, and 5ml decants across Mumbai.
+                        Find what you need when online delivery doesn't work.
+                    </p>
+                    <div class="mt-5">
+                        <a href="finder.html" class="btn btn-hero" data-aos="fade-up" data-aos-delay="200">
+                            <i class="fas fa-map-marker-alt me-2"></i>Find Stores
+                        </a>
+                        <a href="decants.html" class="btn btn-hero btn-hero-premium" data-aos="fade-up" data-aos-delay="400">
+                            <i class="fas fa-vial me-2"></i>Try Decants
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 col-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-card">
+                        <div class="stat-number" id="storesCount">50+</div>
+                        <p class="text-muted">Verified Stores</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-card">
+                        <div class="stat-number" id="refillCount">35+</div>
+                        <p class="text-muted">Refill Stations</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-card">
+                        <div class="stat-number" id="brandsCount">120+</div>
+                        <p class="text-muted">Luxury Brands</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-card">
+                        <div class="stat-number" id="usersCount">5K+</div>
+                        <p class="text-muted">Happy Users</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="solution-section" id="how-it-works">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">How FragranceLink Works</h2>
+                <p class="section-subtitle">Simple steps to find what you need</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="solution-card text-center">
+                        <div class="solution-icon">
+                            <i class="fas fa-search-location"></i>
+                        </div>
+                        <h5>Search</h5>
+                        <p class="mb-0">Enter your area to find perfume stores and refill stations near you</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="solution-card text-center">
+                        <div class="solution-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <h5>Locate</h5>
+                        <p class="mb-0">View store details, directions, and available brands</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="solution-card text-center">
+                        <div class="solution-icon">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                        <h5>Discover</h5>
+                        <p class="mb-0">Try affordable 5ml decants before buying full bottles</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mumbai Focus Section -->
+    <section class="mumbai-section">
+        <div class="container">
+            <h2 class="mumbai-title" data-aos="fade-up">Covering <span class="text-rose">All Mumbai Areas</span></h2>
+            <p class="lead mb-5" data-aos="fade-up" data-aos-delay="100">
+                Find stores and refill stations across Mumbai
+            </p>
+            
+            <div class="mb-5" data-aos="fade-up" data-aos-delay="200">
+                <span class="location-badge">Navi Mumbai</span>
+                <span class="location-badge">Panvel</span>
+                <span class="location-badge">Kamothe</span>
+                <span class="location-badge">Kharghar</span>
+                <span class="location-badge">Vashi</span>
+                <span class="location-badge">Seawoods</span>
+                <span class="location-badge">CBD Belapur</span>
+                <span class="location-badge">Airoli</span>
+                <span class="location-badge">Thane</span>
+                <span class="location-badge">Bandra</span>
+                <span class="location-badge">Colaba</span>
+                <span class="location-badge">Andheri</span>
+                <span class="location-badge">Powai</span>
+                <span class="location-badge">Juhu</span>
+                <span class="location-badge">Lower Parel</span>
+            </div>
+            
+            <a href="finder.html" class="btn btn-premium" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-map-marker-alt me-2"></i>Explore All Locations
+            </a>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section" id="problem">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title" style="color: var(--ivory);">The Problems We Solve</h2>
+                <p class="section-subtitle" style="color: rgba(248, 245, 240, 0.8);">Common issues with perfume shopping in Mumbai</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="problem-card">
+                        <div class="problem-number">01</div>
+                        <div class="mb-4">
+                            <i class="fas fa-truck text-rose fa-2x"></i>
+                        </div>
+                        <h4>Delivery Issues</h4>
+                        <p>Premium perfumes often can't be delivered to many Mumbai areas. High shipping costs or complete unavailability.</p>
+                        <ul class="list-unstyled mt-3">
+                            <li><i class="fas fa-times text-rose me-2"></i>Pincode restrictions</li>
+                            <li><i class="fas fa-times text-rose me-2"></i>High shipping costs</li>
+                            <li><i class="fas fa-times text-rose me-2"></i>Long delivery times</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="problem-card">
+                        <div class="problem-number">02</div>
+                        <div class="mb-4">
+                            <i class="fas fa-trash text-rose fa-2x"></i>
+                        </div>
+                        <h4>Bottle Waste & Cost</h4>
+                        <p>Expensive perfume bottles thrown away after use. No easy way to find refill stations in Mumbai.</p>
+                        <ul class="list-unstyled mt-3">
+                            <li><i class="fas fa-times text-rose me-2"></i>No refill information</li>
+                            <li><i class="fas fa-times text-rose me-2"></i>High bottle costs</li>
+                            <li><i class="fas fa-times text-rose me-2"></i>Environmental waste</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="problem-card">
+                        <div class="problem-number">03</div>
+                        <div class="mb-4">
+                            <i class="fas fa-search text-rose fa-2x"></i>
+                        </div>
+                        <h4>Finding Stores</h4>
+                        <p>Hard to find physical perfume stores in Mumbai. No way to try Arabian fragrances before buying.</p>
+                        <ul class="list-unstyled mt-3">
+                            <li><i class="fas fa-times text-rose me-2"></i>No store directory</li>
+                            <li><i class="fas fa-times text-rose me-2"></i>Can't test before buying</li>
+                            <li><i class="fas fa-times text-rose me-2"></i>Limited access</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution-section" id="solution">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Our Complete Solution</h2>
+                <p class="section-subtitle">One platform for all your perfume needs in Mumbai</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="solution-card text-center">
+                        <div class="solution-icon">
+                            <i class="fas fa-store-alt"></i>
+                        </div>
+                        <h5>Store Finder</h5>
+                        <p class="mb-0">Find verified perfume stores across Mumbai when delivery fails</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="solution-card text-center">
+                        <div class="solution-icon">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <h5>Refill Stations</h5>
+                        <p class="mb-0">Locate refill centers to reuse your perfume bottles</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="solution-card text-center">
+                        <div class="solution-icon">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                        <h5>5ml Decants</h5>
+                        <p class="mb-0">Try Arabian fragrances before buying full bottles</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="solution-card text-center">
+                        <div class="solution-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h5>Track Refills</h5>
+                        <p class="mb-0">Track your refills and savings over time</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Arabian Brands Section -->
+    <section class="brands-section" id="brands">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Premium Arabian Brands</h2>
+                <p class="section-subtitle">Find exclusive Middle Eastern fragrances in Mumbai</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="brand-card">
+                        <div class="mb-3">
+                            <i class="fas fa-gem fa-2x text-rose"></i>
+                        </div>
+                        <h6 class="mb-0">Lattafa</h6>
+                        <small class="text-muted">Luxury Arabian Scents</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="150">
+                    <div class="brand-card">
+                        <div class="mb-3">
+                            <i class="fas fa-mosque fa-2x text-rose"></i>
+                        </div>
+                        <h6 class="mb-0">Rasasi</h6>
+                        <small class="text-muted">Premium Oud Blends</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="brand-card">
+                        <div class="mb-3">
+                            <i class="fas fa-crown fa-2x text-rose"></i>
+                        </div>
+                        <h6 class="mb-0">Al Haramain</h6>
+                        <small class="text-muted">Classic Arabian</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="250">
+                    <div class="brand-card">
+                        <div class="mb-3">
+                            <i class="fas fa-star fa-2x text-rose"></i>
+                        </div>
+                        <h6 class="mb-0">Ajmal</h6>
+                        <small class="text-muted">Traditional Ouds</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="brand-card">
+                        <div class="mb-3">
+                            <i class="fas fa-fire fa-2x text-rose"></i>
+                        </div>
+                        <h6 class="mb-0">Ard Al Zaafaran</h6>
+                        <small class="text-muted">Saffron Specialists</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="350">
+                    <div class="brand-card">
+                        <div class="mb-3">
+                            <i class="fas fa-leaf fa-2x text-rose"></i>
+                        </div>
+                        <h6 class="mb-0">Swiss Arabian</h6>
+                        <small class="text-muted">Swiss-Arabian Fusion</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="brand-card">
+                        <div class="mb-3">
+                            <i class="fas fa-gem fa-2x text-rose"></i>
+                        </div>
+                        <h6 class="mb-0">Nabeel</h6>
+                        <small class="text-muted">Exclusive Blends</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="450">
+                    <div class="brand-card">
+                        <div class="mb-3">
+                            <i class="fas fa-moon fa-2x text-rose"></i>
+                        </div>
+                        <h6 class="mb-0">Mukhallat</h6>
+                        <small class="text-muted">Traditional Scents</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <h2 class="mb-5" data-aos="fade-up">Why Use FragranceLink?</h2>
+            
+            <div class="row">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4>Easy to Find</h4>
+                        <p>Find verified stores and refill stations with clear directions</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <h4>Save Money</h4>
+                        <p>Refill your bottles at lower cost than buying new ones</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4>Eco-Friendly</h4>
+                        <p>Reduce waste by reusing perfume bottles</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-5" data-aos="fade-up" data-aos-delay="400">
+                <a href="finder.html" class="btn btn-premium btn-lg">
+                    <i class="fas fa-search me-2"></i>Start Finding Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5" data-aos="fade-up" data-aos-delay="100">
+                    <h5>FragranceLink</h5>
+                    <p class="text-light opacity-75 mt-3">
+                        Your guide to perfume stores, refill stations, and 5ml decants across Mumbai.
+                        Find what you need when online delivery doesn't work.
+                    </p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-6 mb-5" data-aos="fade-up" data-aos-delay="200">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="decants.php">5ml Decants</a></li>
+                        <li><a href="finder.html">Store Finder</a></li>
+                        <li><a href="refill-guide.html">Refill Guide</a></li>
+                        <li><a href="brands.html">Brands</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-6 mb-5" data-aos="fade-up" data-aos-delay="300">
+                    <h5>Mumbai Areas</h5>
+                    <ul class="footer-links">
+                        <li><a href="finder.html?area=navi-mumbai">Navi Mumbai</a></li>
+                        <li><a href="finder.html?area=panvel">Panvel</a></li>
+                        <li><a href="finder.html?area=kamothe">Kamothe</a></li>
+                        <li><a href="finder.html?area=vashi">Vashi</a></li>
+                        <li><a href="finder.html?area=thane">Thane</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-5" data-aos="fade-up" data-aos-delay="400">
+                    <h5>Contact</h5>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope me-2"></i> info@fragrancelink.com</li>
+                        <li><i class="fas fa-phone me-2"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Mumbai, India</li>
+                        <li><i class="fas fa-clock me-2"></i> 9 AM - 9 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-light opacity-25">
+            <div class="row">
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <p class="mb-0">&copy; 2026 FragranceLink. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end" data-aos="fade-up" data-aos-delay="500">
+                    <a href="#" class="text-light opacity-75 me-3">Privacy Policy</a>
+                    <a href="#" class="text-light opacity-75">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Animate on Scroll -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+        
+        // Initialize cart count
+        updateCartCount();
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Animated counters for stats
+        function animateCounter(elementId, targetValue, duration = 2000) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+            
+            let startValue = 0;
+            const increment = targetValue / (duration / 16);
+            
+            const timer = setInterval(() => {
+                startValue += increment;
+                if (startValue >= targetValue) {
+                    element.textContent = targetValue + '+';
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(startValue) + '+';
+                }
+            }, 16);
+        }
+        
+        // Initialize counters when in viewport
+        function initCounters() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter('storesCount', 50);
+                        animateCounter('refillCount', 35);
+                        animateCounter('brandsCount', 120);
+                        animateCounter('usersCount', 5);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            const statsSection = document.querySelector('.stats-section');
+            if (statsSection) observer.observe(statsSection);
+        }
+        
+        // Initialize on DOM ready
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            initCounters();
+            
+            // Add smooth scroll to anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

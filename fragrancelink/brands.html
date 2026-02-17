@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Arabian Brands | FragranceLink - Mumbai</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Animate on Scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Premium Color Palette */
+        :root {
+            --midnight: #0C1B33;
+            --deep-plum: #2D1B69;
+            --dusty-rose: #B76E79;
+            --warm-sand: #D7C9AA;
+            --ivory: #F8F5F0;
+            --slate: #6C757D;
+            --charcoal: #2A2A2A;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--ivory);
+            color: var(--charcoal);
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--deep-plum) 100%) !important;
+            padding: 1.2rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(183, 110, 121, 0.1);
+        }
+        
+        .navbar-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--ivory) !important;
+        }
+        
+        .navbar-brand span {
+            color: var(--dusty-rose);
+        }
+        
+        .nav-link {
+            color: var(--ivory) !important;
+            font-weight: 500;
+            margin: 0 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--dusty-rose) !important;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, var(--dusty-rose) 0%, var(--deep-plum) 100%);
+            color: var(--ivory) !important;
+            padding: 10px 28px !important;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-left: 1.5rem;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(183, 110, 121, 0.4);
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--dusty-rose);
+            color: var(--ivory);
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Brands Header */
+        .brands-header {
+            background: linear-gradient(rgba(12, 27, 51, 0.9), rgba(45, 27, 105, 0.9)), 
+                        url('https://images.unsplash.com/photo-1590736962703-d3c02d30d3a0?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: var(--ivory);
+            padding: 180px 0 100px;
+            margin-top: 76px;
+        }
+        
+        .brands-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Brands Grid */
+        .brands-container {
+            padding: 100px 0;
+        }
+        
+        .brand-card {
+            background: white;
+            border: 2px solid rgba(183, 110, 121, 0.2);
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .brand-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: var(--dusty-rose);
+        }
+        
+        .brand-icon {
+            font-size: 3rem;
+            color: var(--dusty-rose);
+            margin-bottom: 20px;
+        }
+        
+        .brand-desc {
+            color: var(--slate);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .brand-popular {
+            font-size: 0.8rem;
+            color: var(--dusty-rose);
+            font-weight: 600;
+        }
+        
+        .btn-brand {
+            background: linear-gradient(135deg, var(--dusty-rose) 0%, var(--deep-plum) 100%);
+            color: var(--ivory);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+        
+        .btn-brand:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(183, 110, 121, 0.3);
+        }
+        
+        /* Brand Categories */
+        .categories-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .category-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(183, 110, 121, 0.2);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            border-color: var(--dusty-rose);
+            transform: translateY(-5px);
+        }
+        
+        .category-icon {
+            font-size: 2.5rem;
+            color: var(--dusty-rose);
+            margin-bottom: 20px;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--deep-plum) 100%);
+            color: var(--ivory);
+            padding: 70px 0 30px;
+        }
+        
+        .footer h5 {
+            color: var(--dusty-rose);
+            margin-bottom: 1.8rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--dusty-rose);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Fragrance<span>Link</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="decants.php">5ml Decants</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="finder.html">Store Finder</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="refill-guide.html">Refill Guide</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="brands.html">Brands</a>
+                    </li>
+                    <li class="nav-item position-relative">
+                        <a class="nav-link" href="checkout.php">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-badge" id="cartCount">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-btn" href="register.php">
+                            <i class="fas fa-user me-2"></i>My Account
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Brands Header -->
+    <section class="brands-header">
+        <div class="container">
+            <div class="text-center">
+                <h1 class="brands-title" data-aos="fade-up">Premium Arabian Brands</h1>
+                <p class="lead mb-4" data-aos="fade-up" data-aos-delay="100">
+                    Discover exclusive Middle Eastern fragrances available in Mumbai stores
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Categories -->
+    <section class="categories-section">
+        <div class="container">
+            <h3 class="text-center mb-5" style="color: var(--midnight);" data-aos="fade-up">Browse by Category</h3>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="category-card" onclick="filterByCategory('luxury')">
+                        <div class="category-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h5>Luxury Oud</h5>
+                        <p class="mb-0">Premium oud-based fragrances</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="category-card" onclick="filterByCategory('traditional')">
+                        <div class="category-icon">
+                            <i class="fas fa-mosque"></i>
+                        </div>
+                        <h5>Traditional Scents</h5>
+                        <p class="mb-0">Classic Arabian perfumes</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="category-card" onclick="filterByCategory('modern')">
+                        <div class="category-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h5>Modern Blends</h5>
+                        <p class="mb-0">Contemporary Arabian fragrances</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Grid -->
+    <section class="brands-container">
+        <div class="container">
+            <div class="row g-4" id="brandsGrid">
+                <!-- Brands loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5>FragranceLink</h5>
+                    <p class="text-light opacity-75">
+                        Find perfume stores and refill stations across Mumbai. Try 5ml decants before buying.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="decants.php">5ml Decants</a></li>
+                        <li><a href="finder.html">Store Finder</a></li>
+                        <li><a href="refill-guide.html">Refill Guide</a></li>
+                        <li><a href="brands.html">Brands</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-6 mb-4">
+                    <h5>Mumbai Areas</h5>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="finder.html?area=navi-mumbai">Navi Mumbai</a></li>
+                        <li><a href="finder.html?area=panvel">Panvel</a></li>
+                        <li><a href="finder.html?area=kamothe">Kamothe</a></li>
+                        <li><a href="finder.html?area=vashi">Vashi</a></li>
+                        <li><a href="finder.html?area=thane">Thane</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Contact</h5>
+                    <ul class="footer-links list-unstyled">
+                        <li><i class="fas fa-envelope me-2"></i> info@fragrancelink.com</li>
+                        <li><i class="fas fa-phone me-2"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-light opacity-25">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 FragranceLink. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light opacity-75 me-3">Privacy Policy</a>
+                    <a href="#" class="text-light opacity-75">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Animate on Scroll -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Arabian Brands Data
+        const arabianBrands = [
+            {
+                id: 1,
+                name: 'Lattafa',
+                category: 'luxury',
+                icon: 'fas fa-gem',
+                description: 'Luxury Arabian scents with premium oud blends',
+                popular: 'Oud Mood, Asad, Khamrah',
+                stores: 'Available in 15+ stores across Mumbai'
+            },
+            {
+                id: 2,
+                name: 'Rasasi',
+                category: 'luxury',
+                icon: 'fas fa-mosque',
+                description: 'Premium oud specialists from UAE',
+                popular: 'Daarej, Hawas, Qasamat',
+                stores: 'Available in 12+ stores'
+            },
+            {
+                id: 3,
+                name: 'Al Haramain',
+                category: 'traditional',
+                icon: 'fas fa-crown',
+                description: 'Classic Arabian fragrances since 1970',
+                popular: 'Amber Oud, L\'Aventure, Detour Noir',
+                stores: 'Available in 10+ stores'
+            },
+            {
+                id: 4,
+                name: 'Ajmal',
+                category: 'traditional',
+                icon: 'fas fa-star',
+                description: 'Traditional Indian oud masters',
+                popular: 'Mukhallat Shams, Wisal, Shadow',
+                stores: 'Available in 8+ stores'
+            },
+            {
+                id: 5,
+                name: 'Ard Al Zaafaran',
+                category: 'modern',
+                icon: 'fas fa-fire',
+                description: 'Saffron and oud specialists',
+                popular: 'Midnight Oud, Jazzab, Asrar',
+                stores: 'Available in 6+ stores'
+            },
+            {
+                id: 6,
+                name: 'Swiss Arabian',
+                category: 'modern',
+                icon: 'fas fa-leaf',
+                description: 'Swiss-Arabian fusion perfumes',
+                popular: 'Shaghaf Oud, Casablanca, Mukhallat',
+                stores: 'Available in 5+ stores'
+            },
+            {
+                id: 7,
+                name: 'Nabeel',
+                category: 'modern',
+                icon: 'fas fa-gem',
+                description: 'Exclusive Arabian blends',
+                popular: 'Illusion, Majesty, Elegance',
+                stores: 'Available in 7+ stores'
+            },
+            {
+                id: 8,
+                name: 'Mukhallat',
+                category: 'traditional',
+                icon: 'fas fa-moon',
+                description: 'Traditional Arabian scent masters',
+                popular: 'Dehn Al Oud, Rose Mukhallat, Saffron',
+                stores: 'Available in 4+ stores'
+            }
+        ];
+
+        // Load brands
+        function loadBrands(filteredBrands = arabianBrands) {
+            const container = document.getElementById('brandsGrid');
+            container.innerHTML = '';
+            
+            filteredBrands.forEach(brand => {
+                const card = `
+                <div class="col-md-3 col-6" data-aos="fade-up">
+                    <div class="brand-card">
+                        <div class="brand-icon">
+                            <i class="${brand.icon}"></i>
+                        </div>
+                        <h5 style="color: var(--midnight);">${brand.name}</h5>
+                        <p class="brand-desc">${brand.description}</p>
+                        <div class="mb-3">
+                            <p class="brand-popular mb-1">Popular:</p>
+                            <p class="small mb-0">${brand.popular}</p>
+                        </div>
+                        <div class="mb-3">
+                            <p class="small mb-0">${brand.stores}</p>
+                        </div>
+                        <button class="btn btn-brand" onclick="findStores('${brand.name}')">
+                            <i class="fas fa-store me-2"></i>Find Stores
+                        </button>
+                    </div>
+                </div>`;
+                
+                container.innerHTML += card;
+            });
+        }
+
+        // Filter by category
+        function filterByCategory(category) {
+            const filtered = arabianBrands.filter(brand => brand.category === category);
+            loadBrands(filtered);
+        }
+
+        // Find stores for brand
+        function findStores(brandName) {
+            window.location.href = `finder.html?brand=${encodeURIComponent(brandName)}`;
+        }
+
+        // Cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadBrands();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

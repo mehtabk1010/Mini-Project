@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refill Guide | FragranceLink - Mumbai</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Animate on Scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Premium Color Palette */
+        :root {
+            --midnight: #0C1B33;
+            --deep-plum: #2D1B69;
+            --dusty-rose: #B76E79;
+            --warm-sand: #D7C9AA;
+            --ivory: #F8F5F0;
+            --slate: #6C757D;
+            --charcoal: #2A2A2A;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--ivory);
+            color: var(--charcoal);
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--deep-plum) 100%) !important;
+            padding: 1.2rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(183, 110, 121, 0.1);
+        }
+        
+        .navbar-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--ivory) !important;
+        }
+        
+        .navbar-brand span {
+            color: var(--dusty-rose);
+        }
+        
+        .nav-link {
+            color: var(--ivory) !important;
+            font-weight: 500;
+            margin: 0 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--dusty-rose) !important;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, var(--dusty-rose) 0%, var(--deep-plum) 100%);
+            color: var(--ivory) !important;
+            padding: 10px 28px !important;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-left: 1.5rem;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(183, 110, 121, 0.4);
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--dusty-rose);
+            color: var(--ivory);
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Refill Guide Header */
+        .guide-header {
+            background: linear-gradient(rgba(12, 27, 51, 0.9), rgba(45, 27, 105, 0.9)), 
+                        url('https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: var(--ivory);
+            padding: 180px 0 100px;
+            margin-top: 76px;
+        }
+        
+        .guide-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Steps Section */
+        .steps-section {
+            padding: 100px 0;
+        }
+        
+        .step-card {
+            background: white;
+            border: 2px solid rgba(183, 110, 121, 0.2);
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: all 0.4s;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: var(--dusty-rose);
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--dusty-rose) 0%, var(--deep-plum) 100%);
+            color: var(--ivory);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin: 0 auto 25px;
+        }
+        
+        .step-icon {
+            font-size: 2.5rem;
+            color: var(--dusty-rose);
+            margin-bottom: 20px;
+        }
+        
+        /* Benefits Section */
+        .benefits-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .benefit-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(183, 110, 121, 0.2);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .benefit-card:hover {
+            border-color: var(--dusty-rose);
+            transform: translateY(-5px);
+        }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: var(--dusty-rose);
+            margin-bottom: 20px;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            padding: 100px 0;
+            background: var(--ivory);
+        }
+        
+        .faq-card {
+            background: white;
+            border: 2px solid rgba(183, 110, 121, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .faq-card:hover {
+            border-color: var(--dusty-rose);
+        }
+        
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--midnight);
+        }
+        
+        .faq-answer {
+            color: var(--slate);
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .btn-refill {
+            background: linear-gradient(135deg, var(--dusty-rose) 0%, var(--deep-plum) 100%);
+            color: var(--ivory);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-refill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(183, 110, 121, 0.3);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--deep-plum) 100%);
+            color: var(--ivory);
+            padding: 70px 0 30px;
+        }
+        
+        .footer h5 {
+            color: var(--dusty-rose);
+            margin-bottom: 1.8rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--dusty-rose);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Fragrance<span>Link</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="decants.php">5ml Decants</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="finder.html">Store Finder</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="refill-guide.html">Refill Guide</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="brands.html">Brands</a>
+                    </li>
+                    <li class="nav-item position-relative">
+                        <a class="nav-link" href="checkout.php">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-badge" id="cartCount">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-btn" href="register.php">
+                            <i class="fas fa-user me-2"></i>My Account
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Refill Guide Header -->
+    <section class="guide-header">
+        <div class="container">
+            <div class="text-center">
+                <h1 class="guide-title" data-aos="fade-up">Perfume Refill Guide</h1>
+                <p class="lead mb-4" data-aos="fade-up" data-aos-delay="100">
+                    Learn how to refill your perfume bottles and save money. Find refill stations in Mumbai.
+                </p>
+                <a href="#steps" class="btn btn-refill" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-arrow-down me-2"></i>Learn How
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section class="steps-section" id="steps">
+        <div class="container">
+            <h3 class="text-center mb-5" style="color: var(--midnight);" data-aos="fade-up">How to Refill Perfumes</h3>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">
+                            <i class="fas fa-search-location"></i>
+                        </div>
+                        <h5>Find Refill Station</h5>
+                        <p class="mb-0">Use our store finder to locate refill stations near you in Mumbai</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">
+                            <i class="fas fa-wine-bottle"></i>
+                        </div>
+                        <h5>Bring Your Bottle</h5>
+                        <p class="mb-0">Take your empty perfume bottle to the refill station</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <h5>Get Refilled</h5>
+                        <p class="mb-0">Choose your fragrance and get your bottle refilled</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <h3 class="text-center mb-5" style="color: var(--midnight);" data-aos="fade-up">Benefits of Refilling</h3>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <h5>Save Money</h5>
+                        <p class="mb-0">Refill costs 40-60% less than buying new bottles</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h5>Eco-Friendly</h5>
+                        <p class="mb-0">Reduce plastic and glass waste from new bottles</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h5>Keep Favorites</h5>
+                        <p class="mb-0">Continue using your favorite perfume bottles</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h3 class="text-center mb-5" style="color: var(--midnight);" data-aos="fade-up">Frequently Asked Questions</h3>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="faq-card" data-aos="fade-up" onclick="toggleFAQ(1)">
+                        <div class="faq-question">
+                            <span>How much does refilling cost?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer" id="faq1">
+                            <p>Refilling typically costs 40-60% less than buying a new bottle. Exact prices depend on the fragrance brand and quantity. Most refill stations in Mumbai charge ₹300-800 for 30ml refills.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-card" data-aos="fade-up" data-aos-delay="100" onclick="toggleFAQ(2)">
+                        <div class="faq-question">
+                            <span>Which perfume brands can be refilled?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer" id="faq2">
+                            <p>Most Arabian perfume brands like Lattafa, Rasasi, Al Haramain, Ajmal, and Swiss Arabian can be refilled. Some international brands may also be available at specific refill stations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-card" data-aos="fade-up" data-aos-delay="200" onclick="toggleFAQ(3)">
+                        <div class="faq-question">
+                            <span>How long does refilling take?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer" id="faq3">
+                            <p>Most refill stations can refill your bottle in 5-10 minutes. Some stations may need 15-20 minutes if they're busy or if special equipment is needed.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-card" data-aos="fade-up" data-aos-delay="300" onclick="toggleFAQ(4)">
+                        <div class="faq-question">
+                            <span>Is the refill perfume genuine?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer" id="faq4">
+                            <p>We only list verified refill stations that use genuine perfumes. Look for the "Verified" badge on store listings to ensure quality.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="400">
+                <a href="finder.html?type=refill" class="btn btn-refill btn-lg">
+                    <i class="fas fa-map-marker-alt me-2"></i>Find Refill Stations
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5>FragranceLink</h5>
+                    <p class="text-light opacity-75">
+                        Find perfume stores and refill stations across Mumbai. Try 5ml decants before buying.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="decants.php">5ml Decants</a></li>
+                        <li><a href="finder.html">Store Finder</a></li>
+                        <li><a href="refill-guide.html">Refill Guide</a></li>
+                        <li><a href="brands.html">Brands</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-6 mb-4">
+                    <h5>Mumbai Areas</h5>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="finder.html?area=navi-mumbai">Navi Mumbai</a></li>
+                        <li><a href="finder.html?area=panvel">Panvel</a></li>
+                        <li><a href="finder.html?area=kamothe">Kamothe</a></li>
+                        <li><a href="finder.html?area=vashi">Vashi</a></li>
+                        <li><a href="finder.html?area=thane">Thane</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Contact</h5>
+                    <ul class="footer-links list-unstyled">
+                        <li><i class="fas fa-envelope me-2"></i> info@fragrancelink.com</li>
+                        <li><i class="fas fa-phone me-2"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-light opacity-25">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 FragranceLink. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light opacity-75 me-3">Privacy Policy</a>
+                    <a href="#" class="text-light opacity-75">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Animate on Scroll -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Toggle FAQ answers
+        function toggleFAQ(id) {
+            const answer = document.getElementById('faq' + id);
+            const icon = event.currentTarget.querySelector('.fa-chevron-down');
+            
+            if (answer.style.display === 'block') {
+                answer.style.display = 'none';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                answer.style.display = 'block';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>
